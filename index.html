@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Für dich ❤️</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(to bottom, #ffc0cb, #ffb6c1);
+  color: #fff;
+  text-align: center;
+  overflow: hidden;
+}
+.screen, #app {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+input, button {
+  padding: 15px 20px;
+  font-size: 20px;
+  margin-top: 15px;
+  border-radius: 15px;
+  border: none;
+  outline: none;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+input {
+  width: 220px;
+  text-align: center;
+  font-weight: bold;
+  color: #ff1a75;
+  background: #ffe6f0;
+}
+button {
+  cursor: pointer;
+  background: #ff1a75;
+  color: #fff;
+  font-weight: bold;
+  transition: 0.3s;
+}
+button:hover { background: #ff4da6; }
+.hidden { display: none; }
+#heartButton {
+  cursor: pointer;
+  transition: 0.2s;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+#textBelowHeart {
+  position: absolute;
+  bottom: 50px;
+  width: 90%;
+  font-size: 22px;
+  text-align: center;
+}
+#contentScroll {
+  overflow-y: auto;
+  max-height: 100vh;
+  width: 100%;
+  padding-top: 20px;
+  padding-bottom: 150px;
+}
+#timelineHeart {
+  font-size: 50px;
+  cursor: pointer;
+  margin-top: 40px; /* Abstand unter Text */
+}
+</style>
+</head>
+<body>
+
+<!-- Passwortscreen -->
+<div id="passwordScreen" class="screen">
+  <h2>Passwort eingeben 💌</h2>
+  <input type="password" id="passwordInput" placeholder="TT.MM.JJJJ">
+  <button onclick="checkPassword()">Öffnen 🌹</button>
+  <p style="margin-top:15px;">Nur für dich 💖</p>
+</div>
+
+<!-- App -->
+<div id="app" class="hidden">
+  <div id="contentScroll">
+    <div id="content"></div>
+  </div>
+  <div id="heartButton" class="hidden" onclick="heartClick()">❤️0</div>
+  <div id="textBelowHeart"></div>
+</div>
+
+<script>
+let clicks = 0;
+const milestoneTexts = {
+  1:"Ich liebe dich auch",
+  100:"Na, das hast du erreicht",
+  200:"Wow, das waren schon viele",
+  300:"Du bist so süß",
+  400:"Du bist fast da"
+};
+const timelineEvents = [
+  {date:"24.08.2025", text:"Unsere erste Begegnung"},
+  {date:"15.10.2025", text:"Unser erstes Gespräch"},
+  {date:"19.12.2025", text:"Erster Kameraanruf"},
+  {date:"30.12.2025", text:"Erstes Telefonat ohne Filter"},
+  {date:"21.01.2026", text:"Schwierige Zeit"}
+];
+let timelineIndex = 0;
+
+const content = document.getElementById("content");
+const heart = document.getElementById("heartButton");
+const textBelowHeart = document.getElementById("textBelowHeart");
+
+// Passwort prüfen
+function checkPassword(){
+  const pw = document.getElementById("passwordInput").value;
+  if(pw==="20.04.2009"){
+    document.getElementById("passwordScreen").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+    showLetter();
+  } else {
+    alert("Falsches Passwort 💔");
+  }
+}
+
+// Brieffrage
+function showLetter(){
+  content.innerHTML = `
+    <p>Willst du mein Valentinstag sein?</p>
+    <button onclick="startHeartGame()">Ja 🌹</button>
+    <button onclick="startHeartGame()">Ja 🌹</button>
+  `;
+}
+
+// Herz-Klickspiel starten
+function startHeartGame(){
+  clicks = 0;
+  content.innerHTML = ''; // leerer Hintergrund für Herz
+  heart.innerText = "❤️0";
+  heart.style.fontSize = "200px";
+  heart.classList.remove("hidden");
+  textBelowHeart.innerText = "Drück, zeig mir, wie sehr du mich liebst und drück weiter";
+}
+
+// Herz klicken (500 Klicks)
+function heartClick(){
+  if(clicks >= 500) return;
+  clicks++;
+  heart.innerText = `❤️${clicks}`;
+  if(milestoneTexts[clicks]) showTempText(milestoneTexts[clicks]);
+  if(clicks === 500) showLoveText();
+}
+
+// Temporärer Milestone-Text
+function showTempText(text){
+  textBelowHeart.innerText = text;
+  setTimeout(()=>textBelowHeart.innerText="Drück, zeig mir, wie sehr du mich liebst und drück weiter",5000);
+}
+
+// Langer Liebestext nach 500 Klicks
+function showLoveText(){
+  heart.classList.add("hidden");
+  textBelowHeart.innerText = "";
+  content.innerHTML = `
+    <p style="text-align:left; font-size:20px; line-height:1.5;">
+Helen, ich habe nie so richtig was Besonderes für dich gemacht. Ich wollte mir die Zeit investieren und diese Webseite für dich gemacht. Es war nicht leicht, aber ich habe mir die Zeit genommen. Immer wo du nicht konntest, habe ich mir Zeit genommen, um diese Webseite zu machen. Ich liebe dich über alles in mein Herz. Ich kann nicht ohne dich, ich will dich bis zum Ende meines Lebens haben. Ich will mit dir alt werden. Ich will mit dir Kinder haben. Ich halte es nicht ohne dich aus. Ich will einfach bei dir sein. Ich will dich für immer bei mir haben. Ich bin für dich loyal. Ich liebe nur dich. Ich zeige nur meine Aufmerksamkeit dir. Du bist so was Besonderes. Valentinstag ist für mich nicht so besonders, weil ich dir jeden Tag diese Liebe gleich viel zeigen möchte. Ich werde mir immer Mühe geben, dir Liebe zu zeigen, dich glücklich zu machen.
+    </p>
+    <div id="timelineHeart" onclick="startTimeline()">❤️</div>
+  `;
+}
+
+// Timeline anzeigen
+function startTimeline(){
+  timelineIndex = 0;
+  showTimelineEvent();
+}
+
+function showTimelineEvent(){
+  if(timelineIndex >= timelineEvents.length){
+    finalScreen();
+    return;
+  }
+  const event = timelineEvents[timelineIndex];
+  content.innerHTML = `
+    <h2>${event.date}</h2>
+    <p>${event.text}</p>
+    <div id="timelineHeart" onclick="nextTimeline()">❤️</div>
+  `;
+}
+
+function nextTimeline(){
+  timelineIndex++;
+  showTimelineEvent();
+}
+
+// Finale Botschaft
+function finalScreen(){
+  content.innerHTML = `
+    <h2>Unsere Liebe wird für immer halten</h2>
+    <p>Ich liebe dich für immer. Zusammen schaffen wir alles.</p>
+  `;
+}
+</script>
+</body>
+</html>
